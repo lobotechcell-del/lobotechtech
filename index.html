@@ -1,0 +1,1990 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LOBO TECH CELL - Sistema Completo de Serviços</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        /* Login Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            max-width: 500px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: #666;
+        }
+
+        .close-btn:hover {
+            color: #333;
+        }
+
+        /* Forms */
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+
+        .form-group textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        /* WhatsApp Float Button */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: #25d366;
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            text-align: center;
+            font-size: 30px;
+            box-shadow: 2px 2px 10px rgba(0,0,0,0.3);
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .whatsapp-float:hover {
+            background-color: #128C7E;
+            transform: scale(1.1);
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #1a1a1a, #333);
+            color: white;
+            padding: 1rem;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 99;
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #ff6b00;
+            cursor: pointer;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s ease;
+            cursor: pointer;
+        }
+
+        .nav-links a:hover {
+            color: #ff6b00;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .user-name {
+            color: #ff6b00;
+            font-weight: bold;
+        }
+
+        .logout-btn {
+            background: none;
+            border: 1px solid #ff6b00;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .logout-btn:hover {
+            background: #ff6b00;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            height: 80vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            margin-top: 60px;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            padding: 2rem;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 20px;
+            margin-bottom: 2rem;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background-color: #ff6b00;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: background-color 0.3s ease;
+            margin: 5px;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .btn:hover {
+            background-color: #ff8533;
+        }
+
+        .btn-whatsapp {
+            background-color: #25d366;
+        }
+
+        .btn-whatsapp:hover {
+            background-color: #128C7E;
+        }
+
+        .btn-danger {
+            background-color: #dc3545;
+        }
+
+        .btn-danger:hover {
+            background-color: #c82333;
+        }
+
+        .btn-success {
+            background-color: #28a745;
+        }
+
+        .btn-success:hover {
+            background-color: #218838;
+        }
+
+        /* Services Section */
+        .services {
+            padding: 4rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 36px;
+            margin-bottom: 3rem;
+            color: #333;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-card {
+            background: white;
+            border-radius: 10px;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+            cursor: pointer;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        .service-icon {
+            font-size: 48px;
+            margin-bottom: 1rem;
+        }
+
+        .service-card h3 {
+            margin-bottom: 1rem;
+            color: #ff6b00;
+        }
+
+        .service-price {
+            font-size: 24px;
+            font-weight: bold;
+            color: #333;
+            margin: 1rem 0;
+        }
+
+        .service-features {
+            list-style: none;
+            margin: 1rem 0;
+            text-align: left;
+        }
+
+        .service-features li {
+            padding: 0.3rem 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .service-features li:before {
+            content: "✓ ";
+            color: #28a745;
+            font-weight: bold;
+        }
+
+        /* Scheduling Section */
+        .scheduling {
+            background-color: #f5f5f5;
+            padding: 4rem 2rem;
+        }
+
+        .scheduling-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .device-selector {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+
+        .device-option {
+            text-align: center;
+            padding: 1rem;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .device-option:hover {
+            border-color: #ff6b00;
+            background: #fff5e6;
+        }
+
+        .device-option.selected {
+            border-color: #ff6b00;
+            background: #fff5e6;
+        }
+
+        .device-option .icon {
+            font-size: 32px;
+            margin-bottom: 0.5rem;
+        }
+
+        .device-option .name {
+            font-weight: bold;
+        }
+
+        .time-slots {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+            gap: 0.5rem;
+            margin: 1rem 0;
+        }
+
+        .time-slot {
+            text-align: center;
+            padding: 0.5rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .time-slot:hover {
+            background: #ff6b00;
+            color: white;
+            border-color: #ff6b00;
+        }
+
+        .time-slot.selected {
+            background: #ff6b00;
+            color: white;
+            border-color: #ff6b00;
+        }
+
+        .time-slot.disabled {
+            background: #f5f5f5;
+            color: #999;
+            cursor: not-allowed;
+            border-color: #ddd;
+        }
+
+        .time-slot.disabled:hover {
+            background: #f5f5f5;
+            color: #999;
+        }
+
+        /* Tracking Section */
+        .tracking {
+            background-color: #f5f5f5;
+            padding: 4rem 2rem;
+        }
+
+        .tracking-container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .tracking-actions {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .tracking-form {
+            display: flex;
+            gap: 1rem;
+            flex: 2;
+            min-width: 300px;
+        }
+
+        .tracking-input {
+            flex: 1;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+
+        .tracking-result {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            display: none;
+        }
+
+        .tracking-result.active {
+            display: block;
+        }
+
+        /* Admin Dashboard */
+        .admin-dashboard {
+            padding: 2rem;
+            max-width: 1400px;
+            margin: 60px auto 0;
+        }
+
+        .admin-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            background: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .stat-card h3 {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-card .stat-value {
+            font-size: 32px;
+            font-weight: bold;
+            color: #ff6b00;
+        }
+
+        .services-table {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            background: #f5f5f5;
+            padding: 1rem;
+            text-align: left;
+            font-weight: bold;
+        }
+
+        td {
+            padding: 1rem;
+            border-bottom: 1px solid #eee;
+        }
+
+        .status-badge {
+            padding: 5px 10px;
+            border-radius: 15px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .status-pending {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .status-progress {
+            background: #cce5ff;
+            color: #004085;
+        }
+
+        .status-completed {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .action-btns {
+            display: flex;
+            gap: 5px;
+            flex-wrap: wrap;
+        }
+
+        .action-btn {
+            padding: 5px 10px;
+            border: none;
+            border-radius: 3px;
+            cursor: pointer;
+            font-size: 12px;
+        }
+
+        .edit-btn {
+            background: #ffc107;
+            color: #333;
+        }
+
+        .delete-btn {
+            background: #dc3545;
+            color: white;
+        }
+
+        .whatsapp-btn {
+            background: #25d366;
+            color: white;
+        }
+
+        /* Client Panel */
+        .client-panel {
+            padding: 2rem;
+            max-width: 1200px;
+            margin: 60px auto 0;
+        }
+
+        .client-header {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+        }
+
+        .client-services {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .client-service-card {
+            background: white;
+            border-radius: 10px;
+            padding: 1.5rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            border-left: 4px solid #ff6b00;
+        }
+
+        .service-progress {
+            margin: 1rem 0;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 10px;
+            background: #f0f0f0;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: #ff6b00;
+            transition: width 0.3s ease;
+        }
+
+        /* Contact Section */
+        .contact {
+            padding: 4rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .contact-info {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .contact-info h3 {
+            color: #ff6b00;
+            margin-bottom: 1rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+
+        .contact-icon {
+            font-size: 24px;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #1a1a1a;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .hero h1 {
+                font-size: 32px;
+            }
+            
+            .tracking-actions {
+                flex-direction: column;
+            }
+            
+            .tracking-form {
+                flex-direction: column;
+            }
+            
+            .admin-header {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+            
+            .device-selector {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Login Modal -->
+    <div class="modal" id="loginModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Login</h2>
+                <button class="close-btn" onclick="closeModal('loginModal')">&times;</button>
+            </div>
+            
+            <div class="form-group">
+                <label for="loginEmail">Email</label>
+                <input type="email" id="loginEmail" placeholder="seu@email.com">
+            </div>
+            
+            <div class="form-group">
+                <label for="loginPassword">Senha</label>
+                <input type="password" id="loginPassword" placeholder="******">
+            </div>
+            
+            <div class="form-group">
+                <label>
+                    <input type="checkbox" id="isAdmin"> Entrar como administrador
+                </label>
+            </div>
+            
+            <button class="btn" onclick="handleLogin()" style="width: 100%;">Entrar</button>
+            
+            <p style="text-align: center; margin-top: 1rem;">
+                Não tem conta? <a href="#" onclick="showRegister()">Registre-se</a>
+            </p>
+            
+            <div style="margin-top: 1rem; padding: 1rem; background: #f5f5f5; border-radius: 5px; font-size: 12px;">
+                <p><strong>Contas de demonstração:</strong></p>
+                <p>Admin: admin@lobotech.com / admin123</p>
+                <p>Cliente: cliente@email.com / cliente123</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div class="modal" id="registerModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Registrar</h2>
+                <button class="close-btn" onclick="closeModal('registerModal')">&times;</button>
+            </div>
+            
+            <div class="form-group">
+                <label for="regName">Nome completo</label>
+                <input type="text" id="regName" placeholder="Seu nome">
+            </div>
+            
+            <div class="form-group">
+                <label for="regEmail">Email</label>
+                <input type="email" id="regEmail" placeholder="seu@email.com">
+            </div>
+            
+            <div class="form-group">
+                <label for="regPhone">Telefone</label>
+                <input type="text" id="regPhone" placeholder="(11) 99999-9999">
+            </div>
+            
+            <div class="form-group">
+                <label for="regPassword">Senha</label>
+                <input type="password" id="regPassword" placeholder="******">
+            </div>
+            
+            <button class="btn" onclick="handleRegister()" style="width: 100%;">Registrar</button>
+            
+            <p style="text-align: center; margin-top: 1rem;">
+                Já tem conta? <a href="#" onclick="showLogin()">Faça login</a>
+            </p>
+        </div>
+    </div>
+
+    <!-- Scheduling Modal -->
+    <div class="modal" id="schedulingModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Agendar Serviço</h2>
+                <button class="close-btn" onclick="closeModal('schedulingModal')">&times;</button>
+            </div>
+            
+            <form id="schedulingForm" onsubmit="handleScheduling(event)">
+                <div class="form-group">
+                    <label>Selecione o dispositivo</label>
+                    <div class="device-selector" id="deviceSelector">
+                        <div class="device-option" onclick="selectDevice('Celular')" data-device="Celular">
+                            <div class="icon">📱</div>
+                            <div class="name">Celular</div>
+                        </div>
+                        <div class="device-option" onclick="selectDevice('Computador')" data-device="Computador">
+                            <div class="icon">💻</div>
+                            <div class="name">Computador</div>
+                        </div>
+                        <div class="device-option" onclick="selectDevice('Notebook')" data-device="Notebook">
+                            <div class="icon">🖥️</div>
+                            <div class="name">Notebook</div>
+                        </div>
+                        <div class="device-option" onclick="selectDevice('Macbook')" data-device="Macbook">
+                            <div class="icon">🍎</div>
+                            <div class="name">Macbook</div>
+                        </div>
+                        <div class="device-option" onclick="selectDevice('iPad')" data-device="iPad">
+                            <div class="icon">📱</div>
+                            <div class="name">iPad</div>
+                        </div>
+                    </div>
+                    <input type="hidden" id="selectedDevice" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="deviceModel">Modelo do dispositivo</label>
+                    <input type="text" id="deviceModel" placeholder="Ex: iPhone 12, Dell Inspiron..." required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="problemDescription">Descrição do problema</label>
+                    <textarea id="problemDescription" placeholder="Descreva detalhadamente o problema..." required></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="preferredDate">Data preferencial</label>
+                    <input type="date" id="preferredDate" min="" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="preferredTime">Horário preferencial</label>
+                    <div class="time-slots" id="timeSlots"></div>
+                    <input type="hidden" id="preferredTime" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="clientName">Seu nome</label>
+                    <input type="text" id="schedulingName" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="clientPhone">WhatsApp</label>
+                    <input type="text" id="schedulingPhone" placeholder="(11) 99999-9999" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="clientEmail">Email</label>
+                    <input type="email" id="schedulingEmail" required>
+                </div>
+                
+                <button type="submit" class="btn btn-success" style="width: 100%;">Agendar Serviço</button>
+            </form>
+            
+            <div style="margin-top: 1rem; text-align: center;">
+                <p>ou</p>
+                <button class="btn btn-whatsapp" onclick="scheduleViaWhatsApp()" style="width: 100%;">
+                    📱 Agendar via WhatsApp
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- New Service Modal (Admin) -->
+    <div class="modal" id="newServiceModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Novo Serviço</h2>
+                <button class="close-btn" onclick="closeModal('newServiceModal')">&times;</button>
+            </div>
+            
+            <form id="newServiceForm">
+                <div class="form-group">
+                    <label for="serviceClientName">Nome do Cliente</label>
+                    <input type="text" id="serviceClientName" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="serviceClientEmail">Email do Cliente</label>
+                    <input type="email" id="serviceClientEmail" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="serviceClientPhone">Telefone</label>
+                    <input type="text" id="serviceClientPhone" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="serviceDevice">Dispositivo</label>
+                    <select id="serviceDevice" required>
+                        <option value="">Selecione...</option>
+                        <option value="Celular">Celular</option>
+                        <option value="Computador">Computador</option>
+                        <option value="Notebook">Notebook</option>
+                        <option value="Macbook">Macbook</option>
+                        <option value="iPad">iPad</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="serviceModel">Modelo</label>
+                    <input type="text" id="serviceModel" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="serviceProblem">Problema relatado</label>
+                    <textarea id="serviceProblem" required></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="serviceValue">Valor (R$)</label>
+                    <input type="number" id="serviceValue" step="0.01" required>
+                </div>
+                
+                <button type="submit" class="btn btn-success" style="width: 100%;">Criar Serviço</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Edit Service Modal -->
+    <div class="modal" id="editServiceModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Editar Serviço</h2>
+                <button class="close-btn" onclick="closeModal('editServiceModal')">&times;</button>
+            </div>
+            
+            <form id="editServiceForm">
+                <input type="hidden" id="editServiceId">
+                
+                <div class="form-group">
+                    <label for="editStatus">Status</label>
+                    <select id="editStatus" required>
+                        <option value="Aguardando">Aguardando</option>
+                        <option value="Em andamento">Em andamento</option>
+                        <option value="Concluído">Concluído</option>
+                        <option value="Cancelado">Cancelado</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="editProgress">Progresso (%)</label>
+                    <input type="range" id="editProgress" min="0" max="100" step="5" oninput="this.nextElementSibling.value = this.value">
+                    <output>0</output>
+                </div>
+                
+                <div class="form-group">
+                    <label for="editObservations">Observações</label>
+                    <textarea id="editObservations"></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="editUpdate">Adicionar atualização</label>
+                    <textarea id="editUpdate" placeholder="Descreva a atualização..."></textarea>
+                </div>
+                
+                <button type="submit" class="btn btn-success" style="width: 100%;">Salvar alterações</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- WhatsApp Float Button -->
+    <a href="#" class="whatsapp-float" id="whatsappFloat" target="_blank" title="Fale conosco no WhatsApp">
+        📱
+    </a>
+
+    <!-- Header -->
+    <header>
+        <nav>
+            <div class="logo" onclick="showHome()">🐺 LOBO TECH CELL</div>
+            <div class="nav-links" id="navLinks">
+                <a onclick="showHome()">Home</a>
+                <a onclick="showServices()">Serviços</a>
+                <a onclick="showScheduling()">Agendar</a>
+                <a onclick="showTracking()">Acompanhar</a>
+                <a onclick="showContact()">Contato</a>
+                <a onclick="showLoginModal()" id="loginLink">Entrar</a>
+                <div class="user-info" id="userInfo" style="display: none;">
+                    <span class="user-name" id="userNameDisplay"></span>
+                    <button class="logout-btn" onclick="handleLogout()">Sair</button>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main id="mainContent">
+        <!-- Home Section -->
+        <section id="homeSection" class="hero">
+            <div class="hero-content">
+                <h1>LOBO TECH CELL</h1>
+                <p>Assistência técnica especializada em celulares, computadores, notebooks, Macbooks e iPads</p>
+                <div>
+                    <a class="btn btn-whatsapp" onclick="openWhatsApp()">
+                        📱 Falar no WhatsApp
+                    </a>
+                    <a class="btn" onclick="showScheduling()">📅 Agendar Serviço</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services Section -->
+        <section id="servicesSection" class="services" style="display: none;">
+            <h2 class="section-title">Nossos Serviços</h2>
+            <div class="services-grid">
+                <div class="service-card" onclick="selectDeviceForScheduling('Celular')">
+                    <div class="service-icon">📱</div>
+                    <h3>Celulares</h3>
+                    <div class="service-price">A partir de R$ 79</div>
+                    <ul class="service-features">
+                        <li>Troca de tela</li>
+                        <li>Troca de bateria</li>
+                        <li>Conectores</li>
+                        <li>Software</li>
+                        <li>Limpeza</li>
+                    </ul>
+                </div>
+                <div class="service-card" onclick="selectDeviceForScheduling('Computador')">
+                    <div class="service-icon">💻</div>
+                    <h3>Computadores</h3>
+                    <div class="service-price">A partir de R$ 129</div>
+                    <ul class="service-features">
+                        <li>Manutenção preventiva</li>
+                        <li>Upgrade de hardware</li>
+                        <li>Formatação</li>
+                        <li>Limpeza</li>
+                        <li>Otimização</li>
+                    </ul>
+                </div>
+                <div class="service-card" onclick="selectDeviceForScheduling('Notebook')">
+                    <div class="service-icon">🖥️</div>
+                    <h3>Notebooks</h3>
+                    <div class="service-price">A partir de R$ 149</div>
+                    <ul class="service-features">
+                        <li>Reparo em placas</li>
+                        <li>Troca de teclado</li>
+                        <li>Troca de tela</li>
+                        <li>Refrigeração</li>
+                        <li>Bateria</li>
+                    </ul>
+                </div>
+                <div class="service-card" onclick="selectDeviceForScheduling('Macbook')">
+                    <div class="service-icon">🍎</div>
+                    <h3>Macbooks</h3>
+                    <div class="service-price">A partir de R$ 199</div>
+                    <ul class="service-features">
+                        <li>Reparo especializado</li>
+                        <li>Peças originais</li>
+                        <li>Software Apple</li>
+                        <li>Bateria</li>
+                        <li>Teclado</li>
+                    </ul>
+                </div>
+                <div class="service-card" onclick="selectDeviceForScheduling('iPad')">
+                    <div class="service-icon">📱</div>
+                    <h3>iPads</h3>
+                    <div class="service-price">A partir de R$ 149</div>
+                    <ul class="service-features">
+                        <li>Troca de tela</li>
+                        <li>Bateria</li>
+                        <li>Conectores</li>
+                        <li>Software</li>
+                        <li>Garantia</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Scheduling Section -->
+        <section id="schedulingSection" class="scheduling" style="display: none;">
+            <h2 class="section-title">Agendar Serviço</h2>
+            <div class="scheduling-container">
+                <h3 style="margin-bottom: 1rem;">Escolha a melhor forma de agendar:</h3>
+                
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 2rem;">
+                    <button class="btn btn-success" onclick="openSchedulingModal()" style="height: 80px;">
+                        <div style="font-size: 24px;">📅</div>
+                        <div>Agendar pelo Site</div>
+                    </button>
+                    
+                    <button class="btn btn-whatsapp" onclick="scheduleViaWhatsApp()" style="height: 80px;">
+                        <div style="font-size: 24px;">📱</div>
+                        <div>Agendar via WhatsApp</div>
+                    </button>
+                </div>
+                
+                <div style="background: #f5f5f5; padding: 1.5rem; border-radius: 10px;">
+                    <h4>Horários disponíveis:</h4>
+                    <p>Segunda a Sexta: 9h às 19h</p>
+                    <p>Sábado: 9h às 14h</p>
+                    <p style="margin-top: 1rem; color: #666;">⏱️ Tempo médio de atendimento: 30 min</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tracking Section -->
+        <section id="trackingSection" class="tracking" style="display: none;">
+            <h2 class="section-title">Acompanhe seu Serviço</h2>
+            <div class="tracking-container">
+                <div class="tracking-actions">
+                    <div class="tracking-form">
+                        <input type="text" class="tracking-input" id="trackingCode" placeholder="Digite o código do serviço">
+                        <button class="btn" onclick="trackService()">Acompanhar</button>
+                    </div>
+                </div>
+                
+                <div class="tracking-result" id="trackingResult">
+                    <h3 id="trackingTitle"></h3>
+                    <div id="trackingDetails"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contactSection" class="contact" style="display: none;">
+            <h2 class="section-title">Entre em Contato</h2>
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <h3>📍 Endereço</h3>
+                    <div class="contact-item">
+                        <span class="contact-icon">📍</span>
+                        <p>Rua da Tecnologia, 123 - Centro<br>São Paulo - SP</p>
+                    </div>
+                    
+                    <h3>📞 Telefone</h3>
+                    <div class="contact-item">
+                        <span class="contact-icon">📞</span>
+                        <p>(11) 99999-9999</p>
+                    </div>
+                    
+                    <h3>✉️ Email</h3>
+                    <div class="contact-item">
+                        <span class="contact-icon">✉️</span>
+                        <p>contato@lobotechcell.com.br</p>
+                    </div>
+                    
+                    <h3>⏰ Horário</h3>
+                    <div class="contact-item">
+                        <span class="contact-icon">⏰</span>
+                        <p>Seg a Sex: 9h às 19h<br>Sáb: 9h às 14h</p>
+                    </div>
+                </div>
+                
+                <div class="contact-info">
+                    <h3>Atendimento WhatsApp</h3>
+                    <p>Fale conosco diretamente pelo WhatsApp para agendar serviços ou tirar dúvidas.</p>
+                    <button class="btn btn-whatsapp" onclick="openWhatsApp()" style="margin-top: 1rem; width: 100%;">
+                        📱 Iniciar conversa
+                    </button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2024 LOBO TECH CELL - Todos os direitos reservados</p>
+    </footer>
+
+    <script>
+        // Dados iniciais
+        let users = JSON.parse(localStorage.getItem('loboUsers')) || [
+            {
+                id: '1',
+                name: 'Administrador',
+                email: 'admin@lobotech.com',
+                password: 'admin123',
+                phone: '(11) 99999-9999',
+                isAdmin: true
+            },
+            {
+                id: '2',
+                name: 'Cliente Teste',
+                email: 'cliente@email.com',
+                password: 'cliente123',
+                phone: '(11) 98888-8888',
+                isAdmin: false
+            }
+        ];
+
+        let services = JSON.parse(localStorage.getItem('loboServices')) || [
+            {
+                id: 'SRV001',
+                clientName: 'Cliente Teste',
+                clientEmail: 'cliente@email.com',
+                clientPhone: '(11) 98888-8888',
+                device: 'Celular',
+                model: 'iPhone 12',
+                problem: 'Tela quebrada',
+                value: 450.00,
+                status: 'Em andamento',
+                progress: 60,
+                observations: 'Aguardando peça',
+                scheduledDate: '2024-02-15',
+                scheduledTime: '14:00',
+                createdAt: '2024-02-15 09:30',
+                history: [
+                    {date: '2024-02-15 09:30', text: 'Serviço iniciado'},
+                    {date: '2024-02-15 14:20', text: 'Diagnóstico concluído'},
+                    {date: '2024-02-16 10:15', text: 'Peça solicitada'}
+                ]
+            },
+            {
+                id: 'SRV002',
+                clientName: 'João Silva',
+                clientEmail: 'joao@email.com',
+                clientPhone: '(11) 97777-7777',
+                device: 'Notebook',
+                model: 'Dell Inspiron',
+                problem: 'Não liga',
+                value: 350.00,
+                status: 'Aguardando',
+                progress: 10,
+                observations: 'Aguardando autorização',
+                scheduledDate: '2024-02-20',
+                scheduledTime: '10:30',
+                createdAt: '2024-02-19 10:15',
+                history: [
+                    {date: '2024-02-19 10:15', text: 'Serviço iniciado'}
+                ]
+            }
+        ];
+
+        let appointments = JSON.parse(localStorage.getItem('loboAppointments')) || [];
+
+        let currentUser = JSON.parse(localStorage.getItem('loboCurrentUser')) || null;
+
+        // Inicialização
+        function init() {
+            saveData();
+            updateUI();
+            setupForms();
+            updateWhatsAppLink();
+            
+            // Set min date for scheduling
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('preferredDate').min = today;
+            
+            // Generate time slots
+            generateTimeSlots();
+        }
+
+        // Salvar dados
+        function saveData() {
+            localStorage.setItem('loboUsers', JSON.stringify(users));
+            localStorage.setItem('loboServices', JSON.stringify(services));
+            localStorage.setItem('loboAppointments', JSON.stringify(appointments));
+            if (currentUser) {
+                localStorage.setItem('loboCurrentUser', JSON.stringify(currentUser));
+            } else {
+                localStorage.removeItem('loboCurrentUser');
+            }
+        }
+
+        // Gerar horários disponíveis
+        function generateTimeSlots() {
+            const slots = document.getElementById('timeSlots');
+            const times = ['09:00', '09:30', '10:00', '10:30', '11:00', '11:30', '13:00', '13:30', '14:00', '14:30', '15:00', '15:30', '16:00', '16:30', '17:00', '17:30', '18:00', '18:30'];
+            
+            slots.innerHTML = '';
+            times.forEach(time => {
+                const slot = document.createElement('div');
+                slot.className = 'time-slot';
+                slot.textContent = time;
+                slot.onclick = () => selectTimeSlot(time);
+                slots.appendChild(slot);
+            });
+        }
+
+        // Selecionar dispositivo para agendamento
+        function selectDevice(device) {
+            document.querySelectorAll('.device-option').forEach(opt => {
+                opt.classList.remove('selected');
+            });
+            
+            document.querySelector(`[data-device="${device}"]`).classList.add('selected');
+            document.getElementById('selectedDevice').value = device;
+        }
+
+        // Selecionar horário
+        function selectTimeSlot(time) {
+            document.querySelectorAll('.time-slot').forEach(slot => {
+                slot.classList.remove('selected');
+            });
+            
+            event.target.classList.add('selected');
+            document.getElementById('preferredTime').value = time;
+        }
+
+        // Abrir modal de agendamento
+        function openSchedulingModal() {
+            document.getElementById('schedulingModal').classList.add('active');
+            
+            // Preencher dados do usuário se logado
+            if (currentUser) {
+                document.getElementById('schedulingName').value = currentUser.name || '';
+                document.getElementById('schedulingPhone').value = currentUser.phone || '';
+                document.getElementById('schedulingEmail').value = currentUser.email || '';
+            }
+        }
+
+        // Selecionar dispositivo para agendamento (da página de serviços)
+        function selectDeviceForScheduling(device) {
+            showScheduling();
+            setTimeout(() => {
+                openSchedulingModal();
+                selectDevice(device);
+            }, 100);
+        }
+
+        // Processar agendamento
+        function handleScheduling(event) {
+            event.preventDefault();
+            
+            const device = document.getElementById('selectedDevice').value;
+            if (!device) {
+                alert('Selecione um dispositivo');
+                return;
+            }
+            
+            const time = document.getElementById('preferredTime').value;
+            if (!time) {
+                alert('Selecione um horário');
+                return;
+            }
+            
+            // Criar agendamento
+            const appointment = {
+                id: 'APP' + String(Math.floor(Math.random() * 900 + 100)),
+                device: device,
+                model: document.getElementById('deviceModel').value,
+                problem: document.getElementById('problemDescription').value,
+                date: document.getElementById('preferredDate').value,
+                time: time,
+                clientName: document.getElementById('schedulingName').value,
+                clientPhone: document.getElementById('schedulingPhone').value,
+                clientEmail: document.getElementById('schedulingEmail').value,
+                status: 'Agendado',
+                createdAt: new Date().toLocaleString()
+            };
+            
+            appointments.push(appointment);
+            
+            // Criar serviço automaticamente
+            const service = {
+                id: 'SRV' + String(Math.floor(Math.random() * 900 + 100)),
+                clientName: appointment.clientName,
+                clientEmail: appointment.clientEmail,
+                clientPhone: appointment.clientPhone,
+                device: device,
+                model: appointment.model,
+                problem: appointment.problem,
+                value: 0,
+                status: 'Aguardando',
+                progress: 0,
+                observations: 'Aguardando avaliação',
+                scheduledDate: appointment.date,
+                scheduledTime: appointment.time,
+                createdAt: new Date().toLocaleString(),
+                history: [
+                    {date: new Date().toLocaleString(), text: 'Agendamento realizado'}
+                ]
+            };
+            
+            services.push(service);
+            saveData();
+            
+            // Enviar confirmação via WhatsApp
+            const message = `Olá ${appointment.clientName}! Seu agendamento foi confirmado para ${appointment.date} às ${appointment.time}. Código do serviço: ${service.id}`;
+            sendWhatsAppMessage(appointment.clientPhone, message);
+            
+            alert(`Agendamento realizado com sucesso! Código do serviço: ${service.id}`);
+            closeModal('schedulingModal');
+            
+            // Se estiver logado, mostrar painel do cliente
+            if (currentUser) {
+                updateUI();
+            }
+        }
+
+        // Agendar via WhatsApp
+        function scheduleViaWhatsApp() {
+            const message = `Olá! Gostaria de agendar um serviço na LOBO TECH CELL.
+
+Por favor, informe:
+1. Tipo de dispositivo (Celular/Computador/Notebook/Macbook/iPad)
+2. Modelo
+3. Problema apresentado
+4. Data preferencial
+5. Horário preferencial
+
+Aguardando retorno!`;
+            
+            const phone = '5511999999999'; // Substitua pelo número real
+            window.open(`https://wa.me/${phone}?text=${encodeURIComponent(message)}`, '_blank');
+        }
+
+        // Enviar mensagem WhatsApp
+        function sendWhatsAppMessage(phone, message) {
+            const formattedPhone = phone.replace(/\D/g, '');
+            window.open(`https://wa.me/55${formattedPhone}?text=${encodeURIComponent(message)}`, '_blank');
+        }
+
+        // Atualizar interface
+        function updateUI() {
+            const loginLink = document.getElementById('loginLink');
+            const userInfo = document.getElementById('userInfo');
+            const userNameDisplay = document.getElementById('userNameDisplay');
+
+            if (currentUser) {
+                loginLink.style.display = 'none';
+                userInfo.style.display = 'flex';
+                userNameDisplay.textContent = currentUser.name.split(' ')[0];
+            } else {
+                loginLink.style.display = 'inline';
+                userInfo.style.display = 'none';
+            }
+
+            // Se for admin, mostrar conteúdo admin
+            if (currentUser?.isAdmin) {
+                showAdminDashboard();
+            } 
+            // Se for cliente logado, mostrar painel do cliente
+            else if (currentUser && !currentUser.isAdmin) {
+                showClientPanel();
+            } 
+            // Se não estiver logado, mostrar home
+            else {
+                showHome();
+            }
+        }
+
+        // Mostrar painel admin
+        function showAdminDashboard() {
+            hideAllSections();
+            removeDynamicPanels();
+            
+            // Criar dashboard admin
+            const dashboard = document.createElement('div');
+            dashboard.id = 'adminDashboard';
+            dashboard.className = 'admin-dashboard';
+            
+            // Estatísticas
+            const totalServices = services.length;
+            const inProgress = services.filter(s => s.status === 'Em andamento').length;
+            const completed = services.filter(s => s.status === 'Concluído').length;
+            const pending = services.filter(s => s.status === 'Aguardando').length;
+            const totalValue = services.reduce((acc, s) => acc + (s.value || 0), 0);
+            const todayAppointments = appointments.filter(a => a.date === new Date().toISOString().split('T')[0]).length;
+            
+            dashboard.innerHTML = `
+                <div class="admin-header">
+                    <h2>Painel Administrativo</h2>
+                    <div>
+                        <button class="btn btn-success" onclick="openNewServiceModal()">+ Novo Serviço</button>
+                        <button class="btn" onclick="showAppointments()" style="margin-left: 10px;">📅 Ver Agendamentos</button>
+                    </div>
+                </div>
+                
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <h3>Total de Serviços</h3>
+                        <div class="stat-value">${totalServices}</div>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Em Andamento</h3>
+                        <div class="stat-value" style="color: #007bff;">${inProgress}</div>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Concluídos</h3>
+                        <div class="stat-value" style="color: #28a745;">${completed}</div>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Aguardando</h3>
+                        <div class="stat-value" style="color: #ffc107;">${pending}</div>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Faturamento</h3>
+                        <div class="stat-value">R$ ${totalValue.toFixed(2)}</div>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Agendamentos Hoje</h3>
+                        <div class="stat-value" style="color: #17a2b8;">${todayAppointments}</div>
+                    </div>
+                </div>
+                
+                <div class="services-table">
+                    <h3 style="margin-bottom: 1rem;">Todos os Serviços</h3>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Código</th>
+                                <th>Cliente</th>
+                                <th>Dispositivo</th>
+                                <th>Status</th>
+                                <th>Progresso</th>
+                                <th>Valor</th>
+                                <th>Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${services.map(service => `
+                                <tr>
+                                    <td><strong>${service.id}</strong></td>
+                                    <td>${service.clientName}<br><small>${service.clientPhone}</small></td>
+                                    <td>${service.device} - ${service.model}</td>
+                                    <td>
+                                        <span class="status-badge status-${service.status === 'Aguardando' ? 'pending' : service.status === 'Em andamento' ? 'progress' : 'completed'}">
+                                            ${service.status}
+                                        </span>
+                                    </td>
+                                    <td>${service.progress}%</td>
+                                    <td>R$ ${service.value?.toFixed(2) || '0.00'}</td>
+                                    <td>
+                                        <div class="action-btns">
+                                            <button class="action-btn edit-btn" onclick="openEditServiceModal('${service.id}')">✏️ Editar</button>
+                                            <button class="action-btn delete-btn" onclick="deleteService('${service.id}')">🗑️ Excluir</button>
+                                            <button class="action-btn whatsapp-btn" onclick="notifyClient('${service.id}')">📱 WhatsApp</button>
+                                        </div>
+                                    </td>
+                                </tr>
+                            `).join('')}
+                        </tbody>
+                    </table>
+                </div>
+            `;
+            
+            document.querySelector('main').appendChild(dashboard);
+        }
+
+        // Mostrar painel do cliente
+        function showClientPanel() {
+            hideAllSections();
+            removeDynamicPanels();
+            
+            const panel = document.createElement('div');
+            panel.id = 'clientPanel';
+            panel.className = 'client-panel';
+            
+            const clientServices = services.filter(s => s.clientEmail === currentUser.email);
+            
+            panel.innerHTML = `
+                <div class="client-header">
+                    <h2>Olá, ${currentUser.name}!</h2>
+                    <p>Bem-vindo ao seu painel de acompanhamento</p>
+                    <button class="btn btn-success" onclick="openSchedulingModal()" style="margin-top: 1rem;">
+                        📅 Agendar novo serviço
+                    </button>
+                </div>
+                
+                <h3 style="margin-bottom: 1rem;">Meus Serviços</h3>
+                
+                ${clientServices.length === 0 ? `
+                    <div style="text-align: center; padding: 3rem; background: white; border-radius: 10px;">
+                        <p style="font-size: 18px; margin-bottom: 1rem;">Você ainda não possui serviços</p>
+                        <button class="btn" onclick="openSchedulingModal()">Agendar serviço</button>
+                    </div>
+                ` : `
+                    <div class="client-services">
+                        ${clientServices.map(service => `
+                            <div class="client-service-card">
+                                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                                    <h4>${service.device} - ${service.model}</h4>
+                                    <span class="status-badge status-${service.status === 'Aguardando' ? 'pending' : service.status === 'Em andamento' ? 'progress' : 'completed'}">
+                                        ${service.status}
+                                    </span>
+                                </div>
+                                
+                                <p><strong>Código:</strong> ${service.id}</p>
+                                <p><strong>Problema:</strong> ${service.problem}</p>
+                                ${service.scheduledDate ? `<p><strong>Agendado para:</strong> ${service.scheduledDate} às ${service.scheduledTime}</p>` : ''}
+                                <p><strong>Valor:</strong> R$ ${service.value?.toFixed(2) || 'A definir'}</p>
+                                
+                                <div class="service-progress">
+                                    <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                                        <span>Progresso</span>
+                                        <span>${service.progress}%</span>
+                                    </div>
+                                    <div class="progress-bar">
+                                        <div class="progress-fill" style="width: ${service.progress}%"></div>
+                                    </div>
+                                </div>
+                                
+                                <p><strong>Observações:</strong> ${service.observations || 'Nenhuma'}</p>
+                                
+                                <details style="margin-top: 1rem;">
+                                    <summary style="color: #ff6b00; cursor: pointer;">Ver histórico</summary>
+                                    <div style="margin-top: 0.5rem; max-height: 150px; overflow-y: auto;">
+                                        ${service.history?.map(h => `
+                                            <p style="font-size: 12px; padding: 0.3rem 0; border-bottom: 1px solid #eee;">
+                                                <strong>${h.date}:</strong> ${h.text}
+                                            </p>
+                                        `).join('') || 'Nenhum histórico'}
+                                    </div>
+                                </details>
+                                
+                                <button class="btn btn-whatsapp" onclick="openWhatsApp('${service.id}')" style="margin-top: 1rem; width: 100%;">
+                                    📱 Falar sobre este serviço
+                                </button>
+                            </div>
+                        `).join('')}
+                    </div>
+                `}
+            `;
+            
+            document.querySelector('main').appendChild(panel);
+        }
+
+        // Mostrar agendamentos (admin)
+        function showAppointments() {
+            const appointmentsList = appointments.map(a => `
+                <div style="background: white; padding: 1rem; margin: 0.5rem 0; border-radius: 5px; border-left: 4px solid #ff6b00;">
+                    <strong>${a.clientName}</strong> - ${a.device} ${a.model}<br>
+                    <small>Data: ${a.date} às ${a.time}</small><br>
+                    <small>Problema: ${a.problem}</small><br>
+                    <small>Contato: ${a.clientPhone}</small>
+                </div>
+            `).join('');
+            
+            const modal = document.createElement('div');
+            modal.className = 'modal active';
+            modal.innerHTML = `
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h2>Agendamentos</h2>
+                        <button class="close-btn" onclick="this.closest('.modal').remove()">&times;</button>
+                    </div>
+                    ${appointmentsList || '<p>Nenhum agendamento</p>'}
+                </div>
+            `;
+            document.body.appendChild(modal);
+        }
+
+        // Configurar formulários
+        function setupForms() {
+            // Formulário novo serviço
+            document.getElementById('newServiceForm')?.addEventListener('submit', (e) => {
+                e.preventDefault();
+                
+                const newService = {
+                    id: 'SRV' + String(Math.floor(Math.random() * 900 + 100)),
+                    clientName: document.getElementById('serviceClientName').value,
+                    clientEmail: document.getElementById('serviceClientEmail').value,
+                    clientPhone: document.getElementById('serviceClientPhone').value,
+                    device: document.getElementById('serviceDevice').value,
+                    model: document.getElementById('serviceModel').value,
+                    problem: document.getElementById('serviceProblem').value,
+                    value: parseFloat(document.getElementById('serviceValue').value),
+                    status: 'Aguardando',
+                    progress: 0,
+                    observations: 'Serviço criado',
+                    createdAt: new Date().toLocaleString(),
+                    history: [{
+                        date: new Date().toLocaleString(),
+                        text: 'Serviço criado'
+                    }]
+                };
+                
+                services.push(newService);
+                saveData();
+                closeModal('newServiceModal');
+                showAdminDashboard();
+                alert('Serviço criado com sucesso! Código: ' + newService.id);
+            });
+            
+            // Formulário editar serviço
+            document.getElementById('editServiceForm')?.addEventListener('submit', (e) => {
+                e.preventDefault();
+                
+                const serviceId = document.getElementById('editServiceId').value;
+                const service = services.find(s => s.id === serviceId);
+                
+                if (service) {
+                    const oldStatus = service.status;
+                    service.status = document.getElementById('editStatus').value;
+                    service.progress = parseInt(document.getElementById('editProgress').value);
+                    service.observations = document.getElementById('editObservations').value;
+                    
+                    const update = document.getElementById('editUpdate').value;
+                    if (update) {
+                        service.history = service.history || [];
+                        service.history.unshift({
+                            date: new Date().toLocaleString(),
+                            text: update
+                        });
+                    }
+                    
+                    // Se status mudou para concluído, enviar notificação
+                    if (oldStatus !== 'Concluído' && service.status === 'Concluído') {
+                        const message = `Olá ${service.clientName}! Seu serviço #${service.id} foi concluído. Já pode retirar na loja.`;
+                        sendWhatsAppMessage(service.clientPhone, message);
+                    }
+                    
+                    saveData();
+                    closeModal('editServiceModal');
+                    showAdminDashboard();
+                }
+            });
+        }
+
+        // Funções de navegação
+        function showHome() {
+            hideAllSections();
+            document.getElementById('homeSection').style.display = 'flex';
+            removeDynamicPanels();
+        }
+
+        function showServices() {
+            hideAllSections();
+            document.getElementById('servicesSection').style.display = 'block';
+            removeDynamicPanels();
+        }
+
+        function showScheduling() {
+            hideAllSections();
+            document.getElementById('schedulingSection').style.display = 'block';
+            removeDynamicPanels();
+        }
+
+        function showTracking() {
+            hideAllSections();
+            document.getElementById('trackingSection').style.display = 'block';
+            removeDynamicPanels();
+        }
+
+        function showContact() {
+            hideAllSections();
+            document.getElementById('contactSection').style.display = 'block';
+            removeDynamicPanels();
+        }
+
+        function hideAllSections() {
+            document.getElementById('homeSection').style.display = 'none';
+            document.getElementById('servicesSection').style.display = 'none';
+            document.getElementById('schedulingSection').style.display = 'none';
+            document.getElementById('trackingSection').style.display = 'none';
+            document.getElementById('contactSection').style.display = 'none';
+        }
+
+        function removeDynamicPanels() {
+            const adminPanel = document.getElementById('adminDashboard');
+            const clientPanel = document.getElementById('clientPanel');
+            
+            if (adminPanel) adminPanel.remove();
+            if (clientPanel) clientPanel.remove();
+        }
+
+        // Funções de autenticação
+        function showLoginModal() {
+            document.getElementById('loginModal').classList.add('active');
+        }
+
+        function showRegister() {
+            closeModal('loginModal');
+            document.getElementById('registerModal').classList.add('active');
+        }
+
+        function showLogin() {
+            closeModal('registerModal');
+            document.getElementById('loginModal').classList.add('active');
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.remove('active');
+        }
+
+        function handleLogin() {
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+            const isAdmin = document.getElementById('isAdmin').checked;
+            
+            const user = users.find(u => u.email === email && u.password === password);
+            
+            if (user) {
+                if (isAdmin && !user.isAdmin) {
+                    alert('Este usuário não é administrador!');
+                    return;
+                }
+                
+                if (!isAdmin && user.isAdmin) {
+                    alert('Use a opção "Entrar como administrador" para contas admin!');
+                    return;
+                }
+                
+                currentUser = user;
+                saveData();
+                closeModal('loginModal');
+                updateUI();
+                
+                // Limpar campos
+                document.getElementById('loginEmail').value = '';
+                document.getElementById('loginPassword').value = '';
+            } else {
+                alert('Email ou senha incorretos!');
+            }
+        }
+
+        function handleRegister() {
+            const name = document.getElementById('regName').value;
+            const email = document.getElementById('regEmail').value;
+            const phone = document.getElementById('regPhone').value;
+            const password = document.getElementById('regPassword').value;
+            
+            if (!name || !email || !phone || !password) {
+                alert('Preencha todos os campos!');
+                return;
+            }
+            
+            if (users.some(u => u.email === email)) {
+                alert('Email já cadastrado!');
+                return;
+            }
+            
+            const newUser = {
+                id: String(Date.now()),
+                name,
+                email,
+                phone,
+                password,
+                isAdmin: false
+            };
+            
+            users.push(newUser);
+            saveData();
+            
+            alert('Cadastro realizado com sucesso! Faça o login.');
+            closeModal('registerModal');
+            showLogin();
+            
+            // Limpar campos
+            document.getElementById('regName').value = '';
+            document.getElementById('regEmail').value = '';
+            document.getElementById('regPhone').value = '';
+            document.getElementById('regPassword').value = '';
+        }
+
+        function handleLogout() {
+            currentUser = null;
+            localStorage.removeItem('loboCurrentUser');
+            updateUI();
+            showHome();
+        }
+
+        // Funções de serviço
+        function trackService() {
+            const code = document.getElementById('trackingCode').value.toUpperCase().trim();
+            const result = document.getElementById('trackingResult');
+            const details = document.getElementById('trackingDetails');
+            
+            const service = services.find(s => s.id === code);
+            
+            if (service) {
+                result.classList.add('active');
+                
+                let statusClass = '';
+                if (service.status === 'Aguardando') statusClass = 'status-pending';
+                else if (service.status === 'Em andamento') statusClass = 'status-progress';
+                else if (service.status === 'Concluído') statusClass = 'status-completed';
+                
+                document.getElementById('trackingTitle').innerHTML = `
+                    Status do Serviço #${service.id}
+                    <span class="status-badge ${statusClass}" style="margin-left: 1rem;">${service.status}</span>
+                `;
+                
+                details.innerHTML = `
+                    <div style="margin: 2rem 0;">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                            <span>Progresso</span>
+                            <span>${service.progress}%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: ${service.progress}%"></div>
+                        </div>
+                    </div>
+                    
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin: 1rem 0;">
+                        <div><strong>Cliente:</strong> ${service.clientName}</div>
+                        <div><strong>Dispositivo:</strong> ${service.device} - ${service.model}</div>
+                        <div><strong>Problema:</strong> ${service.problem}</div>
+                        <div><strong>Valor:</strong> R$ ${service.value?.toFixed(2) || '0.00'}</div>
+                        ${service.scheduledDate ? `<div><strong>Agendado:</strong> ${service.scheduledDate} às ${service.scheduledTime}</div>` : ''}
+                    </div>
+                    
+                    <div style="background: #f5f5f5; padding: 1rem; border-radius: 5px; margin: 1rem 0;">
+                        <strong>Observações:</strong> ${service.observations || 'Nenhuma'}
+                    </div>
+                    
+                    <h4 style="margin: 1rem 0;">Histórico de atualizações:</h4>
+                    ${service.history?.map(h => `
+                        <div style="padding: 0.5rem; border-bottom: 1px solid #eee;">
+                            <strong>${h.date}:</strong> ${h.text}
+                        </div>
+                    `).join('') || 'Nenhum histórico'}
+                    
+                    <button class="btn btn-whatsapp" onclick="openWhatsApp('${service.id}')" style="margin-top: 1rem; width: 100%;">
+                        Falar sobre este serviço no WhatsApp
+                    </button>
+                `;
+            } else {
+                alert('Serviço não encontrado!');
+                result.classList.remove('active');
+            }
+        }
+
+        function openNewServiceModal() {
+            document.getElementById('newServiceModal').classList.add('active');
+        }
+
+        function openEditServiceModal(serviceId) {
+            const service = services.find(s => s.id === serviceId);
+            
+            if (service) {
+                document.getElementById('editServiceId').value = service.id;
+                document.getElementById('editStatus').value = service.status;
+                document.getElementById('editProgress').value = service.progress;
+                document.getElementById('editProgress').nextElementSibling.value = service.progress;
+                document.getElementById('editObservations').value = service.observations || '';
+                document.getElementById('editUpdate').value = '';
+                
+                document.getElementById('editServiceModal').classList.add('active');
+            }
+        }
+
+        function deleteService(serviceId) {
+            if (confirm('Tem certeza que deseja excluir este serviço?')) {
+                services = services.filter(s => s.id !== serviceId);
+                saveData();
+                showAdminDashboard();
+            }
+        }
+
+        function notifyClient(serviceId) {
+            const service = services.find(s => s.id === serviceId);
+            if (service) {
+                openWhatsApp(serviceId);
+            }
+        }
+
+        // WhatsApp
+        function openWhatsApp(serviceId = '') {
+            let message = 'Olá! Gostaria de informações sobre os serviços da LOBO TECH CELL';
+            
+            if (serviceId) {
+                const service = services.find(s => s.id === serviceId);
+                if (service) {
+                    message = `Olá! Gostaria de informações sobre meu serviço #${serviceId} - ${service.device} ${service.model}`;
+                }
+            }
+            
+            const phone = '5515991377107'; // Substitua pelo número real
+            window.open(`https://wa.me/${phone}?text=${encodeURIComponent(message)}`, '_blank');
+        }
+
+        function updateWhatsAppLink() {
+            const phone = '5515991377107'; // Substitua pelo número real
+            document.getElementById('whatsappFloat').href = `https://wa.me/${phone}`;
+        }
+
+        // Inicializar
+        init();
+
+        // Tornar funções globais
+        window.showHome = showHome;
+        window.showServices = showServices;
+        window.showScheduling = showScheduling;
+        window.showTracking = showTracking;
+        window.showContact = showContact;
+        window.showLoginModal = showLoginModal;
+        window.showRegister = showRegister;
+        window.showLogin = showLogin;
+        window.closeModal = closeModal;
+        window.handleLogin = handleLogin;
+        window.handleRegister = handleRegister;
+        window.handleLogout = handleLogout;
+        window.trackService = trackService;
+        window.openSchedulingModal = openSchedulingModal;
+        window.selectDeviceForScheduling = selectDeviceForScheduling;
+        window.selectDevice = selectDevice;
+        window.selectTimeSlot = selectTimeSlot;
+        window.handleScheduling = handleScheduling;
+        window.scheduleViaWhatsApp = scheduleViaWhatsApp;
+        window.openNewServiceModal = openNewServiceModal;
+        window.openEditServiceModal = openEditServiceModal;
+        window.deleteService = deleteService;
+        window.notifyClient = notifyClient;
+        window.openWhatsApp = openWhatsApp;
+        window.showAppointments = showAppointments;
+    </script>
+</body>
+</html>
